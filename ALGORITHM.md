@@ -94,10 +94,50 @@ For \(p=2^m-c\) of special form, SNFS can lower the norm cost toward
 \(L_p[1/3,(64/9)^{1/3}+o(1)]\) for that same weak-class target group. No
 generic-curve claim follows.
 
+## Direct cyclotomic Chebyshev–Semaev symmetry fails before elimination
+
+For a cyclotomic divisor \(N=\Phi_k(X)\mid p+1\), the torus map
+\(\sigma(z)=z^X\) preserves the membership equations \(C_N(u)=1\). This alone
+does not make a Chebyshev–Semaev relation system invariant: \(\sigma\) must
+also preserve the curve factor base and the Semaev polynomial with the target
+fixed. The standard-library regression `test_torus_semaev.py` supplies explicit
+small-field counterexamples.
+
+Over \(\mathbb F_{1291}\), with \(E:y^2=x^3+x+1\) and
+\(N=17=\Phi_4(4)\), the points
+\(P=(50,1013)\), \(Q=(233,640)\), and \(S=(1161,1253)\) satisfy
+\(P+Q+S=R=(4,533)\). Their \(x\)-coordinates satisfy \(C_{17}(u)=1\) and the
+degree-four Semaev resultant at \(x_R=4\) vanishes. Under \(\sigma=C_4\),
+
+\[
+(50,233,1161)\mapsto(227,520,133),
+\]
+
+but \(227\notin x(E(\mathbb F_{1291}))\), and the mapped Semaev resultant is
+\(375\ne0\). Thus failure occurs in the original relation system, before any
+XL, resultant-elimination, or sparse-linear-algebra stage.
+
+Eight targets admitting actual three-summand decompositions were tested per
+system. Resultant-only degenerate branches were excluded with a polynomial-GCD
+common-root test.
+
+| System | Nondegenerate \(S_4\) images failing | Actual decompositions failing |
+|---|---:|---:|
+| \(k=4\), \(p=1291\), \(N=17\), \(X=4\) | 64/64 | 62/62 |
+| Generic control, same field and curve, \(N=19\) | 36/36 | 36/36 |
+| \(k=3\), \(p=1021\), \(N=73\), \(X=8\) | 156/302 | 210/236 |
+| \(k=7\), \(p=257\), \(N=43\), \(X=4\) | 362/362 | 362/362 |
+
+This closes only direct coordinatewise \(\sigma\)-closure. A compatible curve
+endomorphism or a redesigned, explicitly equivariant relation construction
+would require a separate argument. These experiments do not alter the
+weak-class MOV/NFS scope above and supply no attack on ordinary curves.
+
 ## Reproduction
 
 ```sh
 python3 -m unittest
+python3 -m unittest test_torus_semaev.py  # focused nonclosure regression
 python3 cm_smoothness.py       # corrected panel; slow full trial division; see RESULTS.md
 python3 replay_cm.py           # matched integer-control replay (needs SymPy/SciPy)
 python3 cm_cryptographic.py    # legacy 256-bit table (capped classifier; provisional)
