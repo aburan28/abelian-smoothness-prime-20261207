@@ -35,7 +35,7 @@ class PPlus1ScannerTest(unittest.TestCase):
                 for q, exponent in factors.items():
                     product *= q**exponent
                     if flint is not None:
-                        self.assertTrue(flint.fmpq(q).is_prime())
+                        self.assertTrue(flint.fmpz(q).is_prime())
                     else:
                         self.assertTrue(probable_prime(q), q)
                 self.assertEqual(product, 2**n - c + 1)
