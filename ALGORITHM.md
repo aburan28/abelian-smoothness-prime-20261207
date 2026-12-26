@@ -132,13 +132,15 @@ secret `123456789012345678901234567890`. The run uses 3,824 baby-table slots
 and completes in about 0.4 seconds in the reference environment.
 
 `pplus1_deferred_certificates.json` records complete products and prime factors
-for 21 of the 22 initially deferred cases. The remaining case
-\(p=2^{492}-129\) has \(p+1=2^7(2^{485}-1)\). Its other components are
-\(2^7\cdot31\cdot11447\cdot13842607235828485645766393\); the remaining
-384-bit composite is \(\Phi_{485}(2)\). Even without its complete factorization,
-\(\sqrt{\Phi_{485}(2)}\) plus the known terms gives a rigorous PH upper bound
-below \(2^{191.53}\), versus generic \(2^{246}\). This case remains explicitly
-labeled unresolved rather than being counted as a completed factorization.
+for all 22 initially deferred cases. The final case
+\(p=2^{492}-129\) has \(p+1=2^7(2^{485}-1)\). Algebraic splitting isolated the
+384-bit composite \(\Phi_{485}(2)\), which was then factored into four primes.
+Its largest prime factor is
+\[
+9171512050413471978823535677986962353938006401,
+\]
+and the full multiplicity-aware PH estimate is \(2^{76.34}\), versus generic
+\(2^{246}\). Thus no deferred case remains open.
 
 ## Direct cyclotomic Chebyshev–Semaev symmetry fails before elimination
 

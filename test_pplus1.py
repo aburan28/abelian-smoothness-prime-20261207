@@ -35,7 +35,7 @@ class PPlus1ScannerTest(unittest.TestCase):
                 for q, exponent in factors.items():
                     product *= q**exponent
                     if flint is not None:
-                        self.assertTrue(flint.fmpz(q).is_prime())
+                        self.assertTrue(flint.fmpq(q).is_prime())
                     else:
                         self.assertTrue(probable_prime(q), q)
                 self.assertEqual(product, 2**n - c + 1)
@@ -45,7 +45,7 @@ class PPlus1ScannerTest(unittest.TestCase):
     def test_deferred_factorization_certificates(self):
         with open("pplus1_deferred_certificates.json") as handle:
             certificates = json.load(handle)
-        self.assertEqual(len(certificates), 21)
+        self.assertEqual(len(certificates), 22)
         for key, certificate in certificates.items():
             with self.subTest(case=key):
                 product = 1
