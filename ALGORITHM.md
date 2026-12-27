@@ -181,10 +181,58 @@ endomorphism or a redesigned, explicitly equivariant relation construction
 would require a separate argument. These experiments do not alter the
 weak-class MOV/NFS scope above and supply no attack on ordinary curves.
 
+## Endomorphism-compatibility search: only tiny target-dependent hits
+
+`torus_endomorphism_scan.py` exhaustively enumerates every nonsingular
+short-Weierstrass model in each selected field. It tests every scalar
+endomorphism action on \(E(\mathbb F_p)\) and every geometric automorphism.
+Frobenius is the identity on \(\mathbb F_p\)-coordinates and is covered by the
+identity action. A hit must satisfy \(x(\phi(P))=C_X(x(P))\) on every signed
+factor-base point; curves for which \(\sigma(u)\) leaves the curve's
+\(x\)-coordinate set are rejected exactly before scalar testing.
+
+| \(p\) | \(N\) | \(X\) | \(\operatorname{ord}_N(X)\) | Curves scanned | Compatible hits |
+|---:|---:|---:|---:|---:|---:|
+| 61 | 31 | 2 | 5 | 3,660 | 0 |
+| 67 | 17 | 4 | 4 | 4,422 | 0 |
+| 67 | 17 | 2 | 8 | 4,422 | 0 |
+| 103 | 13 | 8 | 4 | 10,506 | 28 |
+| 181 | 13 | 8 | 4 | 32,580 | 62 |
+| 193 | 97 | 2 | 48 | 37,056 | 0 |
+| 227 | 19 | 2 | 18 | 51,302 | 0 |
+| 257 | 43 | 4 | 7 | 65,792 | 0 |
+| 271 | 17 | 4 | 4 | 73,170 | 46 |
+| 433 | 31 | 2 | 5 | 187,056 | 0 |
+| **Total** | | | | **469,966** | **136** |
+
+All 136 hits are scalar actions on factor bases of size **only 2 or 3**; no hit
+has factor-base size at least 4, and no non-scalar automorphism hit occurs.
+Across the hits, 6,832 actual signed decompositions and all 12,520 tested
+transported-target \(S_4\) relations pass. By contrast, 10,900 of those 12,520
+relations fail when the target is held fixed. Target transport is therefore
+essential.
+
+For example, \(E:y^2=x^3+20x+13\) over \(\mathbb F_{103}\), with \(N=13\) and
+\(X=8\), has a size-three factor base compatible with scalar multiplication by
+11. Only 8 of 119 affine targets are compatible. All 102 tested actual
+relations and all 126 transported-target relations pass, while 76/126
+fixed-target relations fail.
+
+These hits do not presently yield a solver: their factor-base capacity is tiny,
+their target compatibility is rare, and the symmetry is ordinary scalar
+multiplication rather than a new torus quotient. No non-vacuous compatible
+endomorphism was found. This is experimental evidence, not a proof that larger
+or specially constructed examples cannot exist. A useful reopening requires a
+hit with growing factor-base capacity and a global or systematically large
+family of compatible targets.
+
 ## Reproduction
 
 ```sh
 python3 -m unittest
+python3 -m unittest test_torus_endomorphism.py  # compatibility and relation tests
+python3 torus_endomorphism_scan.py              # original four-system exhaustive scan
+python3 torus_endomorphism_scan.py --system 193 97 2 48 --quiet-hits
 python3 -m unittest test_torus_semaev.py  # focused nonclosure regression
 python3 -m unittest test_pplus1.py        # scanner, certificates, and full PH control
 python3 pplus1_ph.py                     # complete 218-bit recovery
